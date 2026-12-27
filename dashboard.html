@@ -544,7 +544,7 @@ const A = {
     e.disabled = false; $('#im').value = ''; $('#imf').value = ''; await H.warga(true);
     p.innerHTML = `<p class="ket" style="margin-top:12px"><b>${rb(ok)} data masuk</b>${g.length ? `, ${g.length} ditolak` : ''}.</p>${g.length ? `<table class="t"><tr><th>Baris</th><th>Nama</th><th>Alasan</th></tr>${g.slice(0, 50).map(x => `<tr>${x.map(y => `<td>${esc(y)}</td>`).join('')}</tr>`).join('')}</table>` : ''}`;
   },
-  csvPbb() { buka('Baca Berkas PBB', `<p>Pilih <b>Rekap Realisasi PBB</b> dari BPKPAD (.xlsx atau CSV). Untuk Daftar Ketetapan, buka menu <b>Daftar SPPT</b>.</p><div class="f" style="margin-top:14px"><label>Berkas Excel atau CSV<input type="file" id="pbf" accept=".xlsx,.xls,.csv,.txt"></label><label>Tahun pajak bila tidak tertulis di berkas<input type="number" id="pbt" value="${hariIni().slice(0, 4)}"></label><label>Nama padukuhan di berkas<input id="pbn" value="${esc((SET.nama || 'Kukap').replace(/^(padukuhan|pedukuhan|dusun)\s+/i, ''))}"></label></div><div id="ps"></div>`, `<button class="btn" data-a="hitungCsv">Hitung</button>`); },
+  csvPbb() { buka('Baca Berkas PBB', `<p>Pilih <b>Rekap Realisasi PBB</b> dari BPKPAD (.xlsx atau CSV). Untuk Daftar Ketetapan, buka menu <b>Daftar SPPT</b>.</p><div class="f" style="margin-top:14px"><label>Berkas Excel atau CSV<input type="file" id="pbf" accept=".xlsx,.xls,.csv,.txt"></label><label>Tahun pajak bila tidak tertulis di berkas<input type="number" id="pbt" min="2000" max="2099" placeholder="Contoh: ${hariIni().slice(0, 4)}"></label><label>Nama padukuhan di berkas<input id="pbn" value="${esc((SET.nama || 'Kukap').replace(/^(padukuhan|pedukuhan|dusun)\s+/i, ''))}"></label></div><div id="ps"></div>`, `<button class="btn" data-a="hitungCsv">Hitung</button>`); },
   async hitungCsv() {
     const f = $('#pbf').files[0], p = $('#ps'); if (!f) throw new Error('Pilih berkasnya dulu.');
     try { V.pbb = await hitungBerkas(f, $('#pbn').value, $('#pbt').value); } catch (x) { p.innerHTML = `<p class="salah">${esc(x.message)}</p>`; return; }
@@ -571,10 +571,10 @@ const A = {
     b.disabled = true;
     try { const bt = $('#pnj').value, th = $('#pnt').value, g = $('#png'), r = await api('imporPenerima', { bantuan_id: bt, tahun: th, baris: V.pn, ganti: !!(g && g.checked) }); C.penerima = r.data; V.idx = null; V.bt = bt; V.bth = th; V.rt = V.s = V.q = ''; V.p = 1; tutup(); info(`${rb(r.masuk)} nama tersimpan${r.ganda ? `, ${rb(r.ganda)} nama ganda dilewati` : ''}.`); H.penerima(); } finally { b.disabled = false; }
   },
-  bukaSppt() { buka('Perbarui Daftar SPPT', `<p>Pilih <b>Daftar Ketetapan PBB</b> dari BPKPAD (.xlsx atau CSV). Yang disimpan hanya nama di SPPT, NOP, letak objek, pokok pajak, status, serta tanggal dan tempat bayar.</p><div class="f" style="margin-top:14px"><label class="lb">Berkas Excel atau CSV<input type="file" id="pbf" accept=".xlsx,.xls,.csv,.txt"></label></div><div id="ps"></div>`, `<button class="btn" data-a="bacaSppt">Baca berkas</button>`); },
+  bukaSppt() { buka('Perbarui Daftar SPPT', `<p>Pilih <b>Daftar Ketetapan PBB</b> dari BPKPAD (.xlsx atau CSV). Yang disimpan hanya nama di SPPT, NOP, letak objek, pokok pajak, status, serta tanggal dan tempat bayar.</p><div class="f" style="margin-top:14px"><label class="lb">Berkas Excel atau CSV<input type="file" id="pbf" accept=".xlsx,.xls,.csv,.txt"></label><label class="lb">Tahun pajak berkas ini<input type="number" id="pbt" min="2000" max="2099" placeholder="Contoh: 2021"><small>Isi tahun yang dipilih saat mengunduh, bukan tahun jatuh temponya. Satu berkas untuk satu tahun.</small></label></div><div id="ps"></div>`, `<button class="btn" data-a="bacaSppt">Baca berkas</button>`); },
   async bacaSppt() {
     const f = $('#pbf').files[0], p = $('#ps'); if (!f) throw new Error('Pilih berkasnya dulu.');
-    try { V.sp = await hitungBerkas(f, NMP(), hariIni().slice(0, 4), true); if (V.sp.rekap) throw new Error('Ini Rekap Realisasi. Unggah lewat menu Capaian PBB.'); if (!V.sp.daftar.length) throw new Error('Kolom NOP tidak ditemukan di berkas ini.'); } catch (x) { p.innerHTML = `<p class="salah">${esc(x.message)}</p>`; return; }
+    try { V.sp = await hitungBerkas(f, NMP(), $('#pbt').value.trim(), true); if (V.sp.rekap) throw new Error('Ini Rekap Realisasi. Unggah lewat menu Capaian PBB.'); if (!V.sp.daftar.length) throw new Error('Kolom NOP tidak ditemukan di berkas ini.'); } catch (x) { p.innerHTML = `<p class="salah">${esc(x.message)}</p>`; return; }
     const h = {}; V.sp.daftar.forEach(x => { const o = h[x.tahun] = h[x.tahun] || {}; o[x.status] = (o[x.status] || 0) + 1; });
     p.innerHTML = `<div class="gulung" style="margin-top:16px"><table class="t"><thead><tr><th>Tahun</th><th class="n">Lunas</th><th class="n">Belum lunas</th><th class="n">Bebas</th></tr></thead><tbody>${Object.keys(h).sort().map(t => `<tr><td><b>${t}</b></td>${['Lunas', 'Belum lunas', 'Bebas'].map(s => `<td class="n">${rb(h[t][s] || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="ket" style="margin-top:12px">${V.sp.satu ? 'Berkas ini diunduh dengan saringan status, jadi datanya ditambahkan ke daftar yang sudah ada.' : 'Daftar tahun yang sama akan diganti seluruhnya.'}</p>${V.sp.satu ? '' : '<label style="display:block;margin-bottom:14px"><input type="checkbox" id="spc" checked> Perbarui juga angka Capaian PBB, termasuk realisasi per bulan</label>'}<button class="btn" data-a="simpanSppt">Simpan</button>`;
   },
@@ -799,7 +799,7 @@ function barisXlsx(lembarXml, teksBersama) {
 function pilihLembar(isi, padukuhan, tahun, rinci) {
   let salah = new Error('Berkas Excel tidak berisi lembar data.');
   const n = Object.keys(isi).filter(function (x) { return /worksheets/.test(x); }).sort();
-  for (let i = 0; i < n.length; i++) try { return hitungPbb(barisXlsx(isi[n[i]], isi['xl/sharedStrings.xml']), padukuhan, tahun, rinci); } catch (e) { if (!i || /Tidak ada baris/.test(e.message)) salah = e; }
+  for (let i = 0; i < n.length; i++) try { return hitungPbb(barisXlsx(isi[n[i]], isi['xl/sharedStrings.xml']), padukuhan, tahun, rinci); } catch (e) { if (!i || /Tidak ada baris|tahun pajak/.test(e.message)) salah = e; }
   throw salah;
 }
 /** Sebagian sistem mengekspor tabel HTML dengan akhiran .xls. */
@@ -863,7 +863,7 @@ function hitungPbb(masukan, padukuhan, tahunBawaan, rinci) {
     // Rekap per dusun dari BPKPAD: satu baris per dusun, sudah berupa jumlah.
     const rk = { nom: cari(h, /ketetapan/, []), sp: cari(h, /^(jumlah )?sppt$/, []), byr: cari(h, /^(?!persen|sppt|jumlah sppt).*(terbayar|realisasi)/, []), lns: cari(h, /^(?!persen).*sppt.*(terbayar|lunas)/, []), pd: cari(h, /padukuhan|pedukuhan|dusun|^dukuh$/, []) };
     if (rk.nom >= 0 && rk.sp >= 0 && rk.byr >= 0 && rk.lns >= 0 && rk.pd >= 0) { k = rk; awal = i + 1; rekap = true; break; }
-    const tgl = cari(h, /(tgl|tanggal|waktu).*(bayar|lunas|transaksi)/, []), th = cari(h, /tahun/, [tgl]);
+    const tgl = cari(h, /(tgl|tanggal|waktu).*(bayar|lunas|transaksi)/, []), th = cari(h, /tahun|\bthn\b/, [tgl]);
     const tempo = cari(h, /tempo/, []), st = cari(h, /status|keterangan bayar|^lunas$/, [tgl]);
     const nom = cari(h, /nominal|ketetapan|terutang|harus dibayar|tagihan|pokok|jumlah pajak|^pbb$/, [tgl, th, tempo, st]);
     if (nom >= 0 && (st >= 0 || tgl >= 0)) { k = { nom: nom, st: st, tgl: tgl, th: th, tempo: tempo, nop: cari(h, /^nop\b|nomor objek/, []), nama: cari(h, /^nama$|^nama (wp|wajib|sppt)|^nm ?wp/, []), al: cari(h, /^alamat (op|objek)|letak/, []) >= 0 ? cari(h, /^alamat (op|objek)|letak/, []) : cari(h, /^alamat/, []), tpt: cari(h, /tempat/, []), pd: cari(h, /padukuhan|pedukuhan|dusun|^dukuh$/, []) }; awal = i + 1; }
@@ -872,13 +872,16 @@ function hitungPbb(masukan, padukuhan, tahunBawaan, rinci) {
   const uang = function (v) { return Number(String(v || '').replace(/[,.]\d{1,2}$/, '').replace(/\D/g, '')) || 0; };
   const tanggal = function (v) { if (/^\d{5}(\.\d+)?$/.test(v)) { const d = new Date((Math.floor(v) - 25569) * 864e5); return [String(d.getUTCFullYear()), d.getUTCMonth() + 1, d.getUTCDate()]; } let m = /(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/.exec(v); if (m) return [m[1], Number(m[2]), Number(m[3])]; m = /(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{4})/.exec(v); return m ? [m[3], Number(m[2]), Number(m[1])] : null; };
   const iso = function (t) { return t ? t[0] + '-' + ('0' + t[1]).slice(-2) + '-' + ('0' + t[2]).slice(-2) : ''; }, daftar = [];
-  const cocok = String(padukuhan || '').toLowerCase().replace(/[^a-z]/g, ''), h = {}; let lewat = 0;
+  const cocok = String(padukuhan || '').toLowerCase().replace(/[^a-z]/g, ''), h = {}, sudah = {}; let lewat = 0;
   const atas = baris.slice(0, awal - 1).map(function (b) { return b.join(' '); }).join('\n');
   const dibuat = /generate\D*(\d{1,2})[-\/](\d{1,2})[-\/](20\d{2})/i.exec(atas), per = dibuat ? dibuat[3] + '-' + ('0' + dibuat[2]).slice(-2) + '-' + ('0' + dibuat[1]).slice(-2) : '';
+  // Jatuh tempo tidak dipakai: BPKPAD memundurkannya untuk tunggakan, jadi SPPT 2021 bisa bertanggal 31-12-2026.
+  const thJudul = (/(?:tahun|thn)(?:\s*pajak)?\D{0,3}(20\d{2})/i.exec(atas) || [0, ''])[1], thBerkas = thJudul || String(tahunBawaan || '');
+  const perluTahun = function () { if (!/^20\d{2}$/.test(thBerkas)) throw new Error('Berkas ini tidak mencantumkan tahun pajak. Isi dulu tahun pajaknya, sesuai tahun yang dipilih saat mengunduh.'); return thBerkas; };
   if (rekap) {
     const milik = baris.slice(awal).filter(function (b) { return String(b[k.pd] || '').toLowerCase().replace(/[^a-z]/g, '') === cocok; });
     if (milik.length !== 1) throw new Error('Baris dusun ' + padukuhan + (milik.length ? ' ada lebih dari satu' : ' tidak ditemukan') + ' di rekap ini.');
-    const m = milik[0], th = (/tahun\D{0,3}(20\d{2})/i.exec(atas) || [0, String(tahunBawaan)])[1];
+    const m = milik[0], th = perluTahun();
     const z = { data: [{ tahun: th, ketetapan: String(uang(m[k.nom])), realisasi: String(uang(m[k.byr])), sppt: String(uang(m[k.sp])), sppt_lunas: String(uang(m[k.lns])) }], lewat: 0, per: per, rekap: true };
     // Bila seluruh nominal sudah terbayar, SPPT sisanya bernilai Rp0 (bebas), bukan tunggakan.
     const o = z.data[0]; if (Number(o.ketetapan) && Number(o.realisasi) >= Number(o.ketetapan)) o.sppt_bebas = String(Math.max(0, o.sppt - o.sppt_lunas));
@@ -887,10 +890,11 @@ function hitungPbb(masukan, padukuhan, tahunBawaan, rinci) {
   baris.slice(awal).forEach(function (b) {
     if (b.join('').trim() === '') return;
     const n = uang(b[k.nom]), asal = String(b[k.nom] || ''); if (!/\d/.test(asal) || (!n && !/^\D*0([.,]0+)?\D*$/.test(asal)) || (k.pd >= 0 && cocok && String(b[k.pd]).toLowerCase().replace(/[^a-z]/g, '').indexOf(cocok) < 0)) { lewat++; return; }
-    const th = (/20\d{2}/.exec(k.th >= 0 ? b[k.th] : '') || (k.tempo >= 0 && tanggal(String(b[k.tempo] || ''))) || [String(tahunBawaan)])[0], t = tanggal(k.tgl >= 0 ? b[k.tgl] : ''), st = k.st >= 0 ? String(b[k.st]).toLowerCase() : '';
+    const th = (/20\d{2}/.exec(k.th >= 0 ? b[k.th] : '') || [''])[0] || perluTahun(), t = tanggal(k.tgl >= 0 ? b[k.tgl] : ''), st = k.st >= 0 ? String(b[k.st]).toLowerCase() : '';
     const lunas = /belum|tidak|kurang/.test(st) ? false : /lunas|sudah|terbayar/.test(st) ? true : !!t;
     const o = h[th] = h[th] || { tahun: th, ketetapan: 0, realisasi: 0, sppt: 0, sppt_lunas: 0, sppt_bebas: 0, bln: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] };
     o.ketetapan += n; o.sppt++;
+    if (k.nop >= 0 && k.th < 0) { const nop = String(b[k.nop] || '').replace(/\D/g, ''); if (nop && sudah[nop]) throw new Error('Ada NOP yang tercatat lebih dari sekali, jadi berkas ini kemungkinan memuat beberapa tahun pajak. Unduh satu berkas untuk satu tahun.'); sudah[nop] = true; }
     if (rinci && k.nop >= 0) daftar.push({ tahun: th, nop: String(b[k.nop] || '').replace(/\D/g, ''), nama: k.nama >= 0 ? String(b[k.nama] || '').trim() : '', alamat: k.al >= 0 ? String(b[k.al] || '').trim() : '', pokok: String(n), status: !n ? 'Bebas' : lunas ? 'Lunas' : 'Belum lunas', tgl_bayar: n && lunas ? iso(t) : '', tempat: k.tpt >= 0 ? String(b[k.tpt] || '').trim().replace(/^-$/, '') : '' });
     if (!n) { o.sppt_bebas++; return; }
     if (lunas) { o.realisasi += n; o.sppt_lunas++; if (t && t[0] === th && t[1] >= 1 && t[1] <= 12) o.bln[t[1] - 1] += n; }
