@@ -576,13 +576,13 @@ const A = {
     const f = $('#pbf').files[0], p = $('#ps'); if (!f) throw new Error('Pilih berkasnya dulu.');
     try { V.sp = await hitungBerkas(f, NMP(), $('#pbt').value.trim(), true); if (V.sp.rekap) throw new Error('Ini Rekap Realisasi. Unggah lewat menu Capaian PBB.'); if (!V.sp.daftar.length) throw new Error('Kolom NOP tidak ditemukan di berkas ini.'); } catch (x) { p.innerHTML = `<p class="salah">${esc(x.message)}</p>`; return; }
     const h = {}; V.sp.daftar.forEach(x => { const o = h[x.tahun] = h[x.tahun] || {}; o[x.status] = (o[x.status] || 0) + 1; });
-    p.innerHTML = `<div class="gulung" style="margin-top:16px"><table class="t"><thead><tr><th>Tahun</th><th class="n">Lunas</th><th class="n">Belum lunas</th><th class="n">Bebas</th></tr></thead><tbody>${Object.keys(h).sort().map(t => `<tr><td><b>${t}</b></td>${['Lunas', 'Belum lunas', 'Bebas'].map(s => `<td class="n">${rb(h[t][s] || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="ket" style="margin-top:12px">${V.sp.satu ? 'Berkas ini diunduh dengan saringan status, jadi datanya ditambahkan ke daftar yang sudah ada.' : 'Daftar tahun yang sama akan diganti seluruhnya.'}</p>${V.sp.satu ? '' : '<label style="display:block;margin-bottom:14px"><input type="checkbox" id="spc" checked> Perbarui juga angka Capaian PBB, termasuk realisasi per bulan</label>'}<button class="btn" data-a="simpanSppt">Simpan</button>`;
+    p.innerHTML = `<div class="gulung" style="margin-top:16px"><table class="t"><thead><tr><th>Tahun</th><th class="n">Lunas</th><th class="n">Belum lunas</th><th class="n">Bebas</th></tr></thead><tbody>${Object.keys(h).sort().map(t => `<tr><td><b>${t}</b></td>${['Lunas', 'Belum lunas', 'Bebas'].map(s => `<td class="n">${rb(h[t][s] || 0)}</td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="ket" style="margin-top:12px">${!V.sp.satu ? 'Daftar tahun yang sama akan diganti seluruhnya.' : V.sp.data.every(o => o.sppt_lunas === '0') ? 'Berkas ini hanya memuat SPPT yang belum lunas, jadi datanya ditambahkan ke daftar yang sudah ada dan angka Capaian PBB tidak diubah.' : 'Semua SPPT di berkas ini lunas. Bila berkasnya memang memuat seluruh SPPT tahun itu, centang pilihan di bawah. Bila diunduh dengan saringan Sudah Lunas, biarkan kosong supaya capaian tidak keliru menjadi 100%.'}</p>${V.sp.satu && V.sp.data.every(o => o.sppt_lunas === '0') ? '' : `<label style="display:block;margin-bottom:14px"><input type="checkbox" id="spc" ${V.sp.satu ? '' : 'checked'}> ${V.sp.satu ? 'Berkas ini lengkap, perbarui' : 'Perbarui'} juga angka Capaian PBB, termasuk realisasi per bulan</label>`}<button class="btn" data-a="simpanSppt">Simpan</button>`;
   },
   async simpanSppt(b) {
     b.disabled = true;
     try {
-      const juga = !V.sp.satu && $('#spc').checked;
-      C.sppt = await api('simpanSppt', { baris: V.sp.daftar, sebagian: !!V.sp.satu, per: V.sp.per || hariIni() });
+      const juga = !!($('#spc') && $('#spc').checked);
+      C.sppt = await api('simpanSppt', { baris: V.sp.daftar, sebagian: !!V.sp.satu && !juga, per: V.sp.per || hariIni() });
       if (juga) { await ambil('pbb'); await simpanCapaian(V.sp); }
       tutup(); info(juga ? 'Daftar SPPT dan Capaian PBB diperbarui.' : 'Daftar SPPT diperbarui.'); V.th = ''; H.sppt();
     } finally { b.disabled = false; }
@@ -906,7 +906,9 @@ function hitungPbb(masukan, padukuhan, tahunBawaan, rinci) {
   });
   if (!a.length) throw new Error('Tidak ada baris PBB untuk padukuhan ' + padukuhan + ' di berkas ini.');
   // Unduhan yang disaring satu status tidak mewakili seluruh SPPT.
-  const satu = /status pembayaran\s*:\s*(belum|sudah)/i.test(atas) && a.every(function (o) { return o.sppt_lunas === '0' || Number(o.sppt_lunas) + Number(o.sppt_bebas) === Number(o.sppt); });
+  // Judulnya tidak selalu sesuai isi: berkas berjudul BELUM LUNAS bisa memuat SPPT lunas, artinya saringannya tidak dipakai.
+  const judulSt = (/status pembayaran\s*:\s*(belum|sudah)/i.exec(atas) || [0, ''])[1].toLowerCase();
+  const satu = judulSt === 'belum' ? a.every(function (o) { return o.sppt_lunas === '0'; }) : judulSt === 'sudah' && a.every(function (o) { return Number(o.sppt_lunas) + Number(o.sppt_bebas) === Number(o.sppt); });
   if (rinci) return { data: a, lewat: lewat, per: per, satu: satu, daftar: daftar };
   if (satu) throw new Error('Berkas ini hanya memuat SPPT dengan satu status, jadi jumlahnya tidak lengkap. Pakai Rekap Realisasi, atau unduh ulang tanpa saringan status.');
   return { data: a, lewat: lewat, per: per };
