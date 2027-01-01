@@ -112,7 +112,7 @@ const BAGIAN = [
   ["inventaris", "Pinjam Inventaris", "Barang milik padukuhan yang bisa dipinjam warga. Angka tersedia berlaku untuk hari ini.", 0],
   ["kontak", "Hubungi Kami", "Kontak, lokasi, dan formulir pesan untuk perangkat padukuhan.", 1],
   ["cari", "Pencarian", "Berita, pengumuman, agenda, layanan, dokumen, bantuan, UMKM, dan bacaan warga.", 0],
-  ["adminduk", "Dokumen Kependudukan", "Syarat dan cara mengurus akta, KTP, KK, dan dokumen lain di Disdukcapil Bantul.", 1],
+  ["adminduk", "Dokumen Kependudukan", "Syarat mengurus akta, KTP, KK, nikah, dan SKTM, serta formulir kependudukan.", 1],
   ["layanan", "Layanan Masyarakat", "Ajukan permohonan secara daring, lalu pantau dengan nomor tiket.", 1],
   ["pengaduan", "Pengaduan & Aspirasi", "Sampaikan pengaduan, saran, usulan kegiatan, atau apresiasi, lalu pantau tanggapannya.", 1],
   ["pbb", "Capaian PBB", "Realisasi Pajak Bumi dan Bangunan di Padukuhan Kukap.", 1],
@@ -128,6 +128,9 @@ const BAGIAN = [
   ["adminduk/ikd", "IKD", "Identitas Kependudukan Digital", 1],
   ["adminduk/kia", "KIA", "Kartu Identitas Anak", 1],
   ["adminduk/pindah", "Pindah Penduduk", "Pindah alamat, keluar Bantul, atau masuk Bantul.", 1],
+  ["adminduk/nikah", "Syarat Nikah", "Berkas calon laki-laki dan calon perempuan untuk mendaftar di KUA.", 1],
+  ["adminduk/sktm", "SKTM", "Surat Keterangan Tidak Mampu", 1],
+  ["adminduk/formulir", "Formulir Kependudukan", "Unduh formulir resmi Disdukcapil Bantul: KTP, KK, akta, dan pindah penduduk.", 1],
   ["sehat/imt", "Cek IMT", "Berat badan menurut tinggi, dewasa.", 1],
   ["sehat/tensi", "Cek Tensi", "Golongan tekanan darah.", 1],
   ["sehat/stunting", "Stunting & Gizi", "Tinggi dan berat balita menurut umur.", 1],
@@ -179,7 +182,7 @@ function kerangka(h) {
   const pra = ambil(/<link rel="icon"[^>]*>/, 'ikon tab')[0], huruf = [...h.slice(0, h.indexOf('</head>')).matchAll(/<link rel="(?:preconnect|stylesheet)"[^>]*>/g)].map(x => x[0]).join('\n');
   const sj = `document.body.insertAdjacentHTML('afterbegin', ${JSON.stringify(ikon).replace(/</g, '\\u003c')});\n${js[1]}`, v = crypto.createHash('sha1').update(css[1] + sj).digest('hex').slice(0, 8);
   fs.mkdirSync('aset', { recursive: true }); tulis('aset/situs.css', css[1]); tulis('aset/situs.js', sj);
-  let badan = h.slice(h.indexOf('<body>'), h.lastIndexOf('</body>')).split(ikon).join('').split(js[0]).join(`<script src="/aset/data.js"></script>\n<script src="/aset/situs.js?v=${v}"></script>`).replace(/<div id="mbk"[\s\S]*?<\/div>/, '').replace(/<script>\/\* Pengaman[\s\S]*?<\/script>/, '').replace('<noscript><style>#mbk{display:none}</style></noscript>', '');
+  let badan = h.slice(h.indexOf('<body>'), h.lastIndexOf('</body>')).split(ikon).join('').split(js[0]).join(`<script src="/aset/data.js"></script>\n<script src="/aset/situs.js?v=${v}"></script>`);
   const m = /(<main id="utama"[^>]*>)[\s\S]*?(<\/main>)/; if (!m.test(badan)) throw new Error('Bagian index.html tidak ditemukan: isi'); badan = badan.replace(m, '$1%%ISI%%$2'); if (badan.length > 60000) throw new Error('Kerangka halaman terlalu besar.');
   return { badan, kepala: `${pra}\n<link rel="manifest" href="/manifest.webmanifest">\n<link rel="apple-touch-icon" href="/ikon-180.png">\n${huruf}\n${atur.replace("DASHBOARD_URL = 'dashboard.html'", "DASHBOARD_URL = '/dashboard.html'")}\n${tema}\n<link rel="stylesheet" href="/aset/situs.css?v=${v}">\n<style>.awal img{max-width:100%;height:auto;border-radius:12px}</style>` };
 }
