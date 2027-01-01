@@ -119,6 +119,13 @@
    }
   }
  },
+ "rute": {
+  "#/seni": "/seni-budaya/",
+  "#/edukasi": "/edukasi/",
+  "#/profil": "/profil/",
+  "#/sejarah": "/sejarah/",
+  "#/visi-misi": "/visi-misi/"
+ },
  "foto": {
   "https://lh3.googleusercontent.com/d/1rJjVUTc5eN81LQGIxphZEdNa5umkDswl": {
    "p": "foto/jathilan-turonggo-mudo.jpg",
