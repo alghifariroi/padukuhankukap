@@ -107,7 +107,7 @@ const BAGIAN = [
   ["sehat", "Cek Kesehatan", "Dua belas alat hitung sederhana untuk mengenali kondisi tubuh lebih awal.", 1],
   ["darurat", "Info Darurat", "Tekan nomornya untuk langsung menelepon dari ponsel.", 1],
   ["bantuan", "Bantuan", "Penjelasan tiap jenis bantuan, syaratnya, dan cara mengajukannya.", 0],
-  ["umkm", "Direktori UMKM & Usaha Warga", "Dukung perekonomian lokal lewat usaha mikro, produk kuliner, jasa, dan karya warga Padukuhan Kukap.", 0],
+  ["umkm", "UMKM Warga", "Produk kuliner, kerajinan, hasil tani, dan jasa dari warga Padukuhan Kukap.", 0],
   ["cctv", "Pantauan CCTV", "Keadaan lingkungan Padukuhan Kukap dari layar Anda.", 0],
   ["inventaris", "Pinjam Inventaris", "Barang milik padukuhan yang bisa dipinjam warga. Angka tersedia berlaku untuk hari ini.", 0],
   ["kontak", "Hubungi Kami", "Kontak, lokasi, dan formulir pesan untuk perangkat padukuhan.", 1],
