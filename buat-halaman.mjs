@@ -100,6 +100,7 @@ async function fotoTulisan(h, nama, judul, fs_) {
 const JENIS = { berita: 'Berita', pengumuman: 'Pengumuman', agenda: 'Agenda Kegiatan', galeri: 'Galeri', pembangunan: 'Pembangunan', lembaga: 'Lembaga Padukuhan', 'seni-budaya': 'Seni & Budaya', edukasi: 'Edukasi Warga' };
 /* Bagian website lain: [alamat, judul, keterangan, masuk Google atau tidak]. Yang memuat nama warga atau hanya berupa formulir tidak dimasukkan ke Google. */
 const BAGIAN = [
+  ["rumah", "Peta Rumah Warga", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0],
   ["peta", "Peta Wilayah", "Batas padukuhan, wilayah tiap RT, dan tempat penting.", 1],
   ["perangkat", "Struktur Perangkat", "Dukuh, Ketua RT, dan pengurus di tingkat padukuhan.", 1],
   ["data", "Statistik Penduduk", "Jumlah warga aktif menurut kelompoknya. Data pribadi warga tidak ditampilkan di website.", 1],
@@ -159,7 +160,12 @@ const BAGIAN = [
   ["data/pus", "Statistik Penduduk", "Jumlah warga aktif menurut kelompoknya. Data pribadi warga tidak ditampilkan di website.", 0],
   ["data/gizi", "Statistik Penduduk", "Jumlah warga aktif menurut kelompoknya. Data pribadi warga tidak ditampilkan di website.", 0],
   ["data/ibu-hamil", "Statistik Penduduk", "Jumlah warga aktif menurut kelompoknya. Data pribadi warga tidak ditampilkan di website.", 0],
-  ["perangkat/bagan", "Struktur Perangkat", "Dukuh, Ketua RT, dan pengurus di tingkat padukuhan.", 0]
+  ["perangkat/bagan", "Struktur Perangkat", "Dukuh, Ketua RT, dan pengurus di tingkat padukuhan.", 0],
+  ["rumah/01", "Peta Rumah Warga RT 01", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0],
+  ["rumah/02", "Peta Rumah Warga RT 02", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0],
+  ["rumah/03", "Peta Rumah Warga RT 03", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0],
+  ["rumah/04", "Peta Rumah Warga RT 04", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0],
+  ["rumah/05", "Peta Rumah Warga RT 05", "Rumah warga di kelima RT. Pilih RT untuk melihatnya lebih dekat, atau tekan ikon rumah untuk rinciannya.", 0]
 ];
 const RUTE = (k, id) => `#/${k === 'seni-budaya' ? 'seni' : k}${id === undefined ? '' : '/' + encodeURIComponent(id)}`;
 let P, S, K, dibuat = 0;
@@ -303,7 +309,7 @@ async function utama() {
   const x = (al, u, f = []) => `<url><loc>${SITUS}${al}</loc>${u ? `<lastmod>${u}</lastmod>` : ''}${f.map(y => `<image:image><image:loc>${SITUS}/${y}</image:loc></image:image>`).join('')}</url>`, akhir = k => urutHal(k).map(y => y.u || '').sort().pop();
   tulis('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n${[x('/'), ...TETAP.filter(y => y[2]).map(y => x(`/${y[0]}/`)), ...bagian.filter(y => y[3]).map(y => x(`/${y[0]}/`)), ...Object.keys(JENIS).filter(k => urutHal(k).length).flatMap(k => [x(`/${k}/`, akhir(k)), ...urutHal(k).map(y => x(y.p, y.u, (y.fs || []).map(z => P.foto[z] && P.foto[z].p).filter(Boolean)))])].filter(Boolean).join('\n')}\n</urlset>\n`);
   // Data awal supaya halaman langsung tampil tanpa menunggu server. Nama penerima bantuan dan kontak perorangan dikosongkan (sama dengan tanpaKontak di index.html).
-  const d = { ...D, bantuan: (D.bantuan || []).map(y => y.daftar && y.daftar.length ? { ...y, daftar: [] } : y), umkm: (D.umkm || []).map(y => ({ ...y, pemilik: '', wa: '', alamat: '' })), seni: (D.seni || []).map(y => ({ ...y, wa: '' })) };
+  const d = { ...D, bantuan: (D.bantuan || []).map(y => y.daftar && y.daftar.length ? { ...y, daftar: [] } : y), umkm: (D.umkm || []).map(y => ({ ...y, pemilik: '', wa: '', alamat: '' })), seni: (D.seni || []).map(y => ({ ...y, wa: '' })), rumah: (D.rumah || []).map(y => ({ ...y, nama: '' })) };
   tulis('aset/data.js', `window.DATA_AWAL=${JSON.stringify({ bersih: 1, data: d, hal: P.hal, rute: P.rute, foto: P.foto }).replace(/</g, '\\u003c').replace(/\u2028|\u2029/g, ' ')};\n`);
   tulis('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITUS}/sitemap.xml\n`);
   // Catatan bulan membuat berkas ini berubah sebulan sekali, supaya GitHub tidak mematikan jadwal pada repositori yang lama tidak berubah.
