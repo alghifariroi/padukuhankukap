@@ -751,7 +751,7 @@ const PW = {
     ["rt","Rumah Ketua RT 02",[-7.972595,110.235359]],
     ["rt","Rumah Ketua RT 03",[-7.974365,110.234013]],
     ["rt","Rumah Ketua RT 04",[-7.975581,110.233078]],
-    ["rt","Rumah Ketua RT 05",[-7.975539,110.233341]],
+    ["rt","Rumah Ketua RT 05",[-7.976241,110.233298]],
     ["masjid","Masjid Al-Muthohhirin",[-7.974582,110.234828]],
     ["pos","Pos Ronda RT 04",[-7.974911,110.234592]],
     ["pos","Pos Ronda RT 05",[-7.976638,110.233043]],
