@@ -1,0 +1,32 @@
+name: Halaman untuk Google
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [index.html, buat-halaman.mjs, .github/workflows/halaman-google.yml]
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: halaman-google
+jobs:
+  buat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Ambil isi repositori
+        run: git clone --depth 20 "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
+      - name: Buat halaman
+        run: node buat-halaman.mjs
+      - name: Simpan dan terbitkan
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "Tidak ada perubahan."; exit 0; fi
+          git -c user.name="Halaman Google" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Perbarui halaman untuk Google"
+          git -c user.name="Halaman Google" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" pull --rebase -q origin main
+          git push -q origin HEAD:main
+          gh api -X POST "repos/${GITHUB_REPOSITORY}/pages/builds" --silent
