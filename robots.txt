@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://padukuhankukap.web.id/sitemap.xml

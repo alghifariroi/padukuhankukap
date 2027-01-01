@@ -1,0 +1,175 @@
+{
+ "hal": {
+  "berita": {},
+  "pengumuman": {},
+  "galeri": {},
+  "seni-budaya": {
+   "jathilan": {
+    "p": "/seni-budaya/jathilan-turonggo-mudo/",
+    "j": "Jathilan Turonggo Mudo",
+    "t": "",
+    "r": "Jathilan Turonggo Mudo merupakan kelompok kesenian tradisional yang mengembangkan dan melestarikan seni tari Jathilan Klasik. Dengan iringan musik gamelan…",
+    "f": "foto/jathilan-turonggo-mudo.jpg",
+    "fs": [
+     "https://lh3.googleusercontent.com/d/1rJjVUTc5eN81LQGIxphZEdNa5umkDswl",
+     "https://lh3.googleusercontent.com/d/1w7RwMkJlMqZYMF8zCdaDWWqi5qYcY8QP",
+     "https://lh3.googleusercontent.com/d/1hrUFs05ykB0BTgNsQCrYT94tm_jOK-sA",
+     "https://lh3.googleusercontent.com/d/1oib53nLVOxh7_ugoYGHke5RSy5_XkmfY",
+     "https://lh3.googleusercontent.com/d/1v-KnH2Yz5ccF58k1mOlK6kAbzyCcjcMf",
+     "https://lh3.googleusercontent.com/d/1W1LBpBG3CUqVgzJYX8iz4rqKhbf3-SHy",
+     "https://lh3.googleusercontent.com/d/1LRyROoVWpnSxwxsdZuQoXKlM71o00ufr",
+     "https://lh3.googleusercontent.com/d/1NJEh-M1AiLCZLptjleMpFKb-NPV5bzlF",
+     "https://lh3.googleusercontent.com/d/18Uj1QhmCH6MC-EOfvLVupM2flcBWwvau",
+     "https://lh3.googleusercontent.com/d/1KV2Yhs6_t9xQLy1mza0wPt4cQJTJ_Hjy"
+    ],
+    "h": "404baf7e5a",
+    "u": "2027-01-01"
+   },
+   "bregada": {
+    "p": "/seni-budaya/bregada-kukila-yudha/",
+    "j": "Bregada Kukila Yudha",
+    "t": "",
+    "r": "Bregada Kukila Yudha merupakan kelompok seni dan budaya yang menampilkan tradisi barisan prajurit khas Jawa. Dengan formasi barisan yang rapi, gerakan…",
+    "f": "",
+    "fs": [],
+    "h": "2fe00626b5",
+    "u": "2027-01-01"
+   },
+   "ketoprak": {
+    "p": "/seni-budaya/ketoprak/",
+    "j": "Ketoprak",
+    "t": "",
+    "r": "Seni Ketoprak Padukuhan Kukap merupakan salah satu bentuk kesenian tradisional Jawa yang menggabungkan seni peran, dialog, musik gamelan, tari, dan cerita…",
+    "f": "",
+    "fs": [],
+    "h": "cdeee95261",
+    "u": "2027-01-01"
+   },
+   "merti-dusun-kukap": {
+    "p": "/seni-budaya/merti-dusun-kukap/",
+    "j": "Merti Dusun Kukap",
+    "t": "",
+    "r": "Merti Dusun Kukap merupakan tradisi tahunan yang diselenggarakan setiap tanggal 14 Juli sebagai wujud rasa syukur kepada Tuhan Yang Maha Esa atas limpahan…",
+    "f": "",
+    "fs": [],
+    "h": "3dcbe6b074",
+    "u": "2027-01-01"
+   }
+  },
+  "edukasi": {
+   "mencegah-stunting-sejak-hamil-sampai-anak-usia-2-tahun": {
+    "p": "/edukasi/mencegah-stunting-sejak-hamil-sampai-anak-usia-2-tahun/",
+    "j": "Mencegah Stunting Sejak Hamil sampai Anak Usia 2 Tahun",
+    "t": "2026-12-26",
+    "r": "Yang bisa dilakukan keluarga di setiap tahap, dan kapan anak perlu diperiksa.",
+    "f": "",
+    "fs": [],
+    "h": "3ed35ec260",
+    "u": "2027-01-01"
+   },
+   "mendampingi-anak-memakai-ponsel": {
+    "p": "/edukasi/mendampingi-anak-memakai-ponsel/",
+    "j": "Mendampingi Anak Memakai Ponsel",
+    "t": "2026-12-26",
+    "r": "Batas waktu menurut umur, aturan di rumah, dan tanda anak butuh bantuan.",
+    "f": "",
+    "fs": [],
+    "h": "2a6d517ef2",
+    "u": "2027-01-01"
+   },
+   "memilah-sampah-dan-membuat-kompos-di-rumah": {
+    "p": "/edukasi/memilah-sampah-dan-membuat-kompos-di-rumah/",
+    "j": "Memilah Sampah dan Membuat Kompos di Rumah",
+    "t": "2026-12-26",
+    "r": "Memisahkan sampah sejak dari dapur dan mengubah sisa makanan menjadi pupuk.",
+    "f": "",
+    "fs": [],
+    "h": "da5f0b8d20",
+    "u": "2027-01-01"
+   },
+   "mengurus-nib-untuk-usaha-rumahan": {
+    "p": "/edukasi/mengurus-nib-untuk-usaha-rumahan/",
+    "j": "Mengurus NIB untuk Usaha Rumahan",
+    "t": "2026-12-26",
+    "r": "Kegunaan Nomor Induk Berusaha, yang perlu disiapkan, dan cara mengurusnya.",
+    "f": "",
+    "fs": [],
+    "h": "1c8a14eaf3",
+    "u": "2027-01-01"
+   },
+   "mengenali-penipuan-online-dan-pinjol-ilegal": {
+    "p": "/edukasi/mengenali-penipuan-online-dan-pinjol-ilegal/",
+    "j": "Mengenali Penipuan Online dan Pinjol Ilegal",
+    "t": "2026-12-26",
+    "r": "Ciri pesan palsu, cara memeriksa pinjol, dan langkah bila terlanjur tertipu.",
+    "f": "",
+    "fs": [],
+    "h": "015095743f",
+    "u": "2027-01-01"
+   },
+   "siaga-gempa-dan-tsunami-bagi-warga-pesisir": {
+    "p": "/edukasi/siaga-gempa-dan-tsunami-bagi-warga-pesisir/",
+    "j": "Siaga Gempa dan Tsunami bagi Warga Pesisir",
+    "t": "2026-12-26",
+    "r": "Yang disiapkan keluarga sebelum, saat, dan setelah gempa.",
+    "f": "",
+    "fs": [],
+    "h": "5f0defe5d1",
+    "u": "2027-01-01"
+   }
+  }
+ },
+ "foto": {
+  "https://lh3.googleusercontent.com/d/1rJjVUTc5eN81LQGIxphZEdNa5umkDswl": {
+   "p": "foto/jathilan-turonggo-mudo.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1w7RwMkJlMqZYMF8zCdaDWWqi5qYcY8QP": {
+   "p": "foto/jathilan-turonggo-mudo-2.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1hrUFs05ykB0BTgNsQCrYT94tm_jOK-sA": {
+   "p": "foto/jathilan-turonggo-mudo-3.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1oib53nLVOxh7_ugoYGHke5RSy5_XkmfY": {
+   "p": "foto/jathilan-turonggo-mudo-4.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1v-KnH2Yz5ccF58k1mOlK6kAbzyCcjcMf": {
+   "p": "foto/jathilan-turonggo-mudo-5.jpg",
+   "w": 1080,
+   "h": 693
+  },
+  "https://lh3.googleusercontent.com/d/1W1LBpBG3CUqVgzJYX8iz4rqKhbf3-SHy": {
+   "p": "foto/jathilan-turonggo-mudo-6.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1LRyROoVWpnSxwxsdZuQoXKlM71o00ufr": {
+   "p": "foto/jathilan-turonggo-mudo-7.jpg",
+   "w": 1080,
+   "h": 787
+  },
+  "https://lh3.googleusercontent.com/d/1NJEh-M1AiLCZLptjleMpFKb-NPV5bzlF": {
+   "p": "foto/jathilan-turonggo-mudo-8.jpg",
+   "w": 1080,
+   "h": 917
+  },
+  "https://lh3.googleusercontent.com/d/18Uj1QhmCH6MC-EOfvLVupM2flcBWwvau": {
+   "p": "foto/jathilan-turonggo-mudo-9.jpg",
+   "w": 1200,
+   "h": 800
+  },
+  "https://lh3.googleusercontent.com/d/1KV2Yhs6_t9xQLy1mza0wPt4cQJTJ_Hjy": {
+   "p": "foto/jathilan-turonggo-mudo-10.jpg",
+   "w": 1200,
+   "h": 800
+  }
+ },
+ "bulan": "2027-01"
+}
