@@ -11,7 +11,9 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="id_ID">
 <meta property="og:site_name" content="Padukuhan Kukap">
-<!-- ALAMAT WEBSITE: bila domainnya berubah, ganti https://padukuhankukap.web.id/ pada dua baris di bawah ini -->
+<!-- ALAMAT WEBSITE: bila domainnya berubah, ganti semua https://padukuhankukap.web.id/ di bagian atas berkas ini -->
+<link rel="canonical" href="https://padukuhankukap.web.id/">
+<meta name="robots" content="index,follow,max-image-preview:large">
 <meta property="og:url" content="https://padukuhankukap.web.id/">
 <meta property="og:image" content="https://padukuhankukap.web.id/pratinjau.jpg">
 <meta property="og:image:type" content="image/jpeg">
@@ -19,6 +21,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Website Resmi Padukuhan Kukap, Poncosari, Srandakan, Bantul">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"Padukuhan Kukap","alternateName":["Dusun Kukap","Kukap Poncosari"],"url":"https://padukuhankukap.web.id/","inLanguage":"id"},{"@type":"Organization","name":"Padukuhan Kukap","url":"https://padukuhankukap.web.id/","logo":"https://padukuhankukap.web.id/ikon-512.png","address":{"@type":"PostalAddress","streetAddress":"Jl. Laskar Jaya, Padukuhan Kukap, Kalurahan Poncosari","addressLocality":"Srandakan","addressRegion":"Daerah Istimewa Yogyakarta","addressCountry":"ID"},"sameAs":["https://www.instagram.com/discoverkukap/","https://www.youtube.com/@pemudakukap1987","https://www.tiktok.com/@fkpk.kukap_"]}]}</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%22-6%20-9%2076%2076%22%3E%3Crect%20x%3D%22-6%22%20y%3D%22-9%22%20width%3D%2276%22%20height%3D%2276%22%20rx%3D%2216%22%20fill%3D%22%2304432f%22/%3E%3Cpath%20d%3D%22M32%203%2010%2021v17h8V25l14-11%2014%2011v13h8V21z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M41%206h6v8l-6-5z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M32%2018%2022%2026v14h20V26z%22%20fill%3D%22%23fff%22%20opacity%3D%22.95%22/%3E%3Cpath%20d%3D%22M27%2029h4v4h-4zm6%200h4v4h-4zm-6%206h4v4h-4zm6%200h4v4h-4z%22%20fill%3D%22%230b6b45%22/%3E%3Cpath%20d%3D%22M2%2041c10-7%2021-6%2030%200%209%206%2019%207%2030-1-6%2012-20%2015-31%208-9-6-18-9-29-7z%22%20fill%3D%22%237ac943%22/%3E%3Cpath%20d%3D%22M6%2047c9-3%2017-1%2024%204%206%204%2013%204%2020%202-9%205-18%204-25%200-6-4-12-6-19-6z%22%20fill%3D%22%23f4d23c%22/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="ikon-180.png">
@@ -588,7 +591,7 @@ addEventListener('DOMContentLoaded', function () { setTimeout(function () { var 
   <a class="bulat login" id="login" aria-label="Masuk" title="Masuk"><svg class="ic"><use href="#i-user-circle"/></svg></a>
   <button class="bulat" id="burger" aria-label="Buka menu" aria-expanded="false"><svg class="ic"><use href="#i-list"/></svg></button>
 </div></header>
-<main id="utama" tabindex="-1" style="outline:0"></main>
+<main id="utama" tabindex="-1" style="outline:0"><!-- Terbaca mesin pencari sebelum data dimuat, lalu diganti isi website. --><div class="w isi"><h1>Website Resmi Padukuhan Kukap</h1><p>Padukuhan Kukap adalah salah satu padukuhan di Kalurahan Poncosari, Kapanewon Srandakan, Kabupaten Bantul, Daerah Istimewa Yogyakarta. Website ini memuat berita, pengumuman, galeri foto kegiatan, seni dan budaya, UMKM, serta layanan warga.</p><p><a href="/profil/">Profil</a> · <a href="/peta-situs/">Semua halaman, berita, dan galeri</a></p></div></main>
 <footer class="kaki"><div class="w" id="kaki"></div></footer>
 <button class="aks" id="aks" aria-label="Pilihan aksesibilitas" aria-expanded="false"><svg class="ic"><use href="#i-wheelchair"/></svg></button>
 <div class="knn"><a class="adk" href="#/pengaduan" data-gulir=".adu"><svg class="ic"><use href="#i-headset"/></svg>Pengaduan</a><button class="naik" id="naik" aria-label="Kembali ke atas" title="Kembali ke atas" hidden><svg class="ic"><use href="#i-caret-up"/></svg></button></div>
@@ -1195,11 +1198,19 @@ const gambarSiap = i => { if (!i.classList.contains('mmt')) return; i.classList.
 new MutationObserver(m => { const a = []; m.forEach(x => x.addedNodes.forEach(n => { if (n.nodeType === 1) { if (n.tagName === 'IMG') a.push(n); a.push(...$$('img', n)); } })); if (a.length) pantauGambar(a); else if (PMT.t) garisMuat(); }).observe($('#utama'), { childList: true, subtree: true });
 document.addEventListener('load', e => { if (e.target.tagName === 'IMG') gambarSiap(e.target); }, true);
 document.addEventListener('error', e => { if (e.target.tagName === 'IMG') { e.target.classList.remove('mmt'); garisMuat(); } }, true);
+/* Halaman untuk Google dibuat otomatis oleh GitHub (buat-halaman.mjs) dan daftarnya ada di peta-situs.json. Bila halamannya sudah ada, tombol Bagikan
+   memakai alamat itu, sehingga judul dan fotonya ikut tampil di WhatsApp. Bila belum, dipakai alamat biasa. */
+let petaSitus = null;
+async function muatPetaSitus() { if (DEMO) return; try { petaSitus = (await (await fetch('peta-situs.json')).json()).hal || null; if (petaSitus && S) $$('#kaki [data-ps]').forEach(x => { x.hidden = false; }); } catch (e) { } }
+function alamatTetap(u) {
+  const m = /^(https?:\/\/[^#]*?)(?:index\.html)?#\/(berita|pengumuman|seni|edukasi)\/([^/?]+)$/.exec(u); if (!m || !petaSitus) return u;
+  let id = m[3]; try { id = decodeURIComponent(id); } catch (e) { } const x = (petaSitus[m[2] === 'seni' ? 'seni-budaya' : m[2]] || {})[id]; return x && x.p ? new URL(x.p, m[1]).href : u;
+}
 async function muat() {
-  window.kukapJalan = 1;
+  window.kukapJalan = 1; muatPetaSitus();
   if (DEMO) { D = dataDemo(); $('#demo').innerHTML = '<div class="demo"><b>Mode demo.</b> Semua angka dan nama di halaman ini fiktif sampai <code>API_URL</code> diisi.</div>'; terap(); return; }
   D = simpan.baca();
-  if (D) terap(); else $('#utama').innerHTML = '<div class="w isi tumpuk"><div class="muat"></div><div class="muat"></div></div>';
+  if (D) terap();
   try {
     const b = await minta(), sama = JSON.stringify(b) === JSON.stringify(D);
     D = b; simpan.tulis(b);
@@ -1217,7 +1228,7 @@ function terap() {
   ${kk('Menu', [['', 'Beranda'], ['profil', 'Profil Padukuhan'], ['peta', 'Peta Wilayah'], ['berita', 'Berita'], ['pengumuman', 'Pengumuman'], ['pembangunan', 'Pembangunan'], ['umkm', 'UMKM'], ['galeri', 'Galeri']])}
   ${kk('Layanan', [['layanan', 'Ajukan Layanan'], ['pengaduan', 'Pengaduan & Aspirasi'], ['buku-tamu', 'Buku Tamu'], ['cek', 'Cek Status Tiket'], ['inventaris', 'Pinjam Inventaris'], ['sehat', 'Cek Kesehatan'], ['darurat', 'Info Darurat'], ['kontak', 'Hubungi Kami']])}
   <div><h3>Kontak Kami</h3><ul>${[['map-pin', esc(S.alamat)], ['whatsapp-logo', wa && `<a href="${wa}" target="_blank" rel="noopener">${esc(S.wa)}</a>`], ['envelope-simple', S.email && `<a href="mailto:${esc(S.email)}">${esc(S.email)}</a>`]].filter(x => x[1]).map(x => `<li>${ic(x[0])}<span>${x[1]}</span></li>`).join('')}</ul></div>
-  ${kotakKunjungan()}<div class="hak">© ${new Date().getFullYear()} ${esc(S.nama)}. Hak cipta dilindungi. <span class="hkt"><a href="#/kebijakan-privasi">Kebijakan Privasi</a><button class="psb" data-pasang>Install Aplikasi</button><a href="${DASHBOARD_URL}">Masuk</a></span></div>`;
+  ${kotakKunjungan()}<div class="hak">© ${new Date().getFullYear()} ${esc(S.nama)}. Hak cipta dilindungi. <span class="hkt"><a href="#/kebijakan-privasi">Kebijakan Privasi</a><a href="/peta-situs/" data-ps${petaSitus ? '' : ' hidden'}>Peta Situs</a><button class="psb" data-pasang>Install Aplikasi</button><a href="${DASHBOARD_URL}">Masuk</a></span></div>`;
   gambar();
 }
 
@@ -3033,7 +3044,7 @@ document.addEventListener('click', e => { const b = e.target.closest('[data-ptx]
    (peramban di dalam WhatsApp/Facebook, komputer, halaman yang dibuka dari berkas) dan tombolnya jadi tampak mati. */
 let bagiKini = null;
 function bukaBagi(x) {
-  const u = x.dataset.u || location.href, j = x.dataset.bagi, k = x.dataset.k || '', wa = x.dataset.w || ['*' + j + '*', k, '', u].filter((y, i) => y || i === 2).join('\n'); bagiKini = { title: j, text: [j, k].filter(Boolean).join('\n'), url: u };
+  const u0 = x.dataset.u || location.href, u = alamatTetap(u0), j = x.dataset.bagi, k = x.dataset.k || '', wa = x.dataset.w && x.dataset.w.split(u0).join(u) || ['*' + j + '*', k, '', u].filter((y, i) => y || i === 2).join('\n'); bagiKini = { title: j, text: [j, k].filter(Boolean).join('\n'), url: u };
   const lokal = !/^https?:$/.test(location.protocol);
   $('#psd').innerHTML = `<h2 id="psdj">Bagikan</h2><p><b>${esc(j)}</b>${k ? '<br>' + esc(k) : ''}</p><a class="kal" href="https://wa.me/?text=${encodeURIComponent(wa)}" target="_blank" rel="noopener"><i>${ic('whatsapp-logo')}</i><span><b>WhatsApp</b>Kirim ke orang atau grup</span>${ic('caret-right')}</a>${navigator.share && !lokal ? `<button type="button" class="kal" data-bagi-lain><i>${ic('share-network')}</i><span><b>Aplikasi lain</b>Facebook, Telegram, dan lainnya</span>${ic('caret-right')}</button>` : ''}<label class="btl">Tautan<span><input readonly value="${esc(u)}"><button type="button" class="btn" data-bagi-salin>Salin</button></span></label><p class="redup" id="btk" role="status">${lokal ? 'Halaman ini dibuka dari berkas, jadi tautannya belum bisa dibuka orang lain. Setelah website tayang, tautannya mengikuti alamat website.' : ''}</p><button class="btn muda" data-tutup-psd>Tutup</button>`;
   $('#psd').showModal();
