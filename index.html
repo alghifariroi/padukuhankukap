@@ -3327,16 +3327,19 @@ function pasangBanner3() {
   }).catch(() => { });
 }
 addEventListener('resize', () => { if (banner3) banner3.ukur(); });
-/* Efek mengetik di HP. Berjalan sekali tiap beranda dibuka. Waktunya dicatat, supaya tidak mengulang dari awal saat data terbaru dari server tiba. */
-const KETIK = { mulai: 0, jam: 0, laju: 85, tunda: 450, kedip: 3200 };
+/* Efek mengetik di HP: diketik, diam sebentar, dihapus, lalu diketik lagi. Waktunya dicatat, supaya tidak mengulang dari awal saat data terbaru dari server tiba. */
+const KETIK = { mulai: 0, jam: 0, tunda: 450, laju: 85, diam: 4500, hapus: 45, kosong: 600 };
 function pasangKetik(baru) {
   clearTimeout(KETIK.jam); const h = $('.hero .hm'); if (!h) { KETIK.mulai = 0; return; } if (baru || !KETIK.mulai) KETIK.mulai = Date.now();
   if (tanpaGerak() || getComputedStyle(h).display === 'none') return;
-  const a = $$('i', h), langkah = () => {
-    if (!h.isConnected) return; const t = Date.now() - KETIK.mulai - KETIK.tunda, n = Math.min(a.length, Math.max(0, Math.floor(t / KETIK.laju)));
-    a.forEach((x, i) => { x.classList.toggle('mgtk-ada', i < n); x.classList.toggle('mgtk-krs', i === Math.max(0, n - 1)); x.classList.toggle('mgtk-awal', !n && !i); }); h.classList.toggle('mgtk-kdp', !n || n === a.length);
-    if (n === a.length && t > a.length * KETIK.laju + KETIK.kedip) { h.classList.remove('mgtk', 'mgtk-kdp'); a[n - 1].classList.remove('mgtk-krs'); return; }
-    KETIK.jam = setTimeout(langkah, n < a.length ? 30 : 200);
+  const a = $$('i', h), N = a.length, ketik = N * KETIK.laju, utuh = ketik + KETIK.diam, habis = utuh + N * KETIK.hapus; let lalu = -1;
+  const langkah = () => {
+    if (!h.isConnected) return;
+    if (tanpaGerak()) { h.classList.remove('mgtk', 'mgtk-kdp'); a.forEach(x => x.classList.remove('mgtk-krs')); return; }
+    if (document.hidden || h.getBoundingClientRect().bottom < 0) { KETIK.jam = setTimeout(langkah, 400); return; } // tidak terlihat: tidak perlu digambar
+    const t = Math.max(0, Date.now() - KETIK.mulai - KETIK.tunda) % (habis + KETIK.kosong), n = t < ketik ? Math.floor(t / KETIK.laju) : t < utuh ? N : Math.max(0, N - Math.ceil((t - utuh) / KETIK.hapus));
+    if (n !== lalu) { lalu = n; a.forEach((x, i) => { x.classList.toggle('mgtk-ada', i < n); x.classList.toggle('mgtk-krs', i === Math.max(0, n - 1)); x.classList.toggle('mgtk-awal', !n && !i); }); h.classList.toggle('mgtk-kdp', !n || n === N); }
+    KETIK.jam = setTimeout(langkah, 30);
   };
   h.classList.add('mgtk'); langkah();
 }
